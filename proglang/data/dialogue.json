@@ -1,0 +1,85 @@
+{
+  "npcs": {
+    "goblin": {"name": "goblin", "desc": "A wiry goblin with a chipped blade.", "dialogue": "goblin_talk", "one_shot": false},
+    "hermit": {"name": "hermit", "desc": "A hooded figure seated on the rim of the broken fountain.", "dialogue": "hermit_talk", "one_shot": true}
+  },
+  "dialogues": {
+    "goblin_talk": {
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "speaker": "goblin",
+          "text": "You again. The gate is mine. Turn back.",
+          "options": [
+            {"text": "Lower your blade. I mean no harm.", "goto": "n_spare"},
+            {"text": "Raise your blade, then.", "goto": "n_fight"},
+            {"text": "Who are you?", "goto": "n_who"}
+          ]
+        },
+        "n_who": {
+          "speaker": "goblin",
+          "text": "Nobody. A guard who was left behind.",
+          "options": [
+            {"text": "Lower your blade. I mean no harm.", "goto": "n_spare"},
+            {"text": "Raise your blade, then.", "goto": "n_fight"}
+          ]
+        },
+        "n_spare": {
+          "speaker": "goblin",
+          "text": "You are strange. Very well. There is a way behind the fountain. Take it, and do not look back.",
+          "end": true,
+          "complete": true,
+          "set": ["spared_goblin"]
+        },
+        "n_fight": {
+          "speaker": "goblin",
+          "text": "Then draw, and be quick about it.",
+          "end": true,
+          "complete": false,
+          "set": ["goblin_hostile"]
+        }
+      }
+    },
+    "hermit_talk": {
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "speaker": "hermit",
+          "text": "So {name} comes at last. They say {they} are dangerous. Do you know what waits at the gate?",
+          "options": [
+            {"text": "Tell me what I am facing.", "goto": "n2"},
+            {"text": "I have no time for riddles.", "goto": "n_dismiss"}
+          ]
+        },
+        "n2": {
+          "speaker": "hermit",
+          "text": "A thing of fire. Steel will not bite it. But I can give you a charm that will send it home. Will you take it?",
+          "options": [
+            {"text": "I will. Thank you.", "goto": "n_gift"},
+            {"text": "I trust no gifts.", "goto": "n_refuse"}
+          ]
+        },
+        "n_gift": {
+          "speaker": "hermit",
+          "text": "Then take this, and remember: mercy is not weakness. There is a road behind the goblin's fountain, if you would rather walk away.",
+          "end": true,
+          "complete": true,
+          "give": ["moon_charm"],
+          "set": ["hermit_gift"]
+        },
+        "n_dismiss": {
+          "speaker": "hermit",
+          "text": "Then go to your fire, and learn what it costs.",
+          "end": true,
+          "complete": false
+        },
+        "n_refuse": {
+          "speaker": "hermit",
+          "text": "Then you are already lost.",
+          "end": true,
+          "complete": false
+        }
+      }
+    }
+  }
+}

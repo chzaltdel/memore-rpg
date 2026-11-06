@@ -1,0 +1,7 @@
+{
+  "sets": [
+    {"id": "they", "display": "they/them", "they": "they", "them": "them", "their": "their", "theirs": "theirs"},
+    {"id": "he", "display": "he/him", "they": "he", "them": "him", "their": "his", "theirs": "his"},
+    {"id": "she", "display": "she/her", "they": "she", "them": "her", "their": "her", "theirs": "hers"}
+  ]
+}

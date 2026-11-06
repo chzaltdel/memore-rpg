@@ -1,0 +1,26 @@
+{
+  "items": [
+    {
+      "id": "letter",
+      "name": "letter",
+      "type": "note",
+      "takeable": true,
+      "desc": "A sealed letter addressed to no one. The wax is cracked.",
+      "text": "The letter reads: 'The thing in the gate cannot be killed by steel alone. Fire answers fire, and mercy answers pride.'"
+    },
+    {
+      "id": "rusty_key",
+      "name": "rusty key",
+      "type": "key",
+      "takeable": true,
+      "desc": "A small iron key, rusted but serviceable."
+    },
+    {
+      "id": "moon_charm",
+      "name": "moon charm",
+      "type": "charm",
+      "takeable": true,
+      "desc": "A disc of pale bone, cold to the touch."
+    }
+  ]
+}

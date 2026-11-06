@@ -1,0 +1,7 @@
+{
+  "title": "PENDING",
+  "schema_version": 1,
+  "start": "bedroom",
+  "hearts": 3,
+  "intro": "You wake in a cold bedroom in a manor you do not remember entering, {name}. The air tastes of ash.\n\nType [[muted]]LOOK AROUND[[/]] to survey your surroundings, or [[muted]]HELP[[/]] for the command list."
+}

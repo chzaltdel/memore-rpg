@@ -1,0 +1,75 @@
+{
+  "rooms": {
+    "bedroom": {
+      "name": "Bedroom",
+      "desc": "A narrow bedroom. A window looks down on a courtyard. The bed is unmade, and a nightstand sits beside it. A door leads out.",
+      "items": ["letter", "rusty_key"],
+      "objects": [
+        {"id": "window", "name": "window", "highlight": true, "check": "The courtyard below is overgrown. A broken fountain stands at its centre."},
+        {"id": "nightstand", "name": "nightstand", "highlight": true, "check": "The drawer hangs open. Someone left in a hurry."},
+        {"id": "door_bedroom", "name": "bedroom door", "highlight": true, "check": "A plain wooden door. It is closed.", "use": {"type": "door", "goto": "hall"}}
+      ],
+      "exits": []
+    },
+    "hall": {
+      "name": "Hall",
+      "desc": "A long hall with a cracked floor. An open arch leads east. A heavy front door stands south, and stairs descend north into dark.",
+      "items": [],
+      "objects": [
+        {"id": "front_door", "name": "front door", "highlight": true, "check": "A heavy door bound in iron. It opens onto the courtyard.", "use": {"type": "door", "goto": "courtyard", "blocked_by_enemy": "goblin"}},
+        {"id": "stairs", "name": "cellar stairs", "highlight": true, "check": "Worn stone steps descending into darkness.", "use": {"type": "door", "goto": "cellar", "locked_by": "rusty_key"}}
+      ],
+      "exits": [{"to": "armory", "label": "east arch"}],
+      "npcs": ["goblin"],
+      "enemies": ["goblin"]
+    },
+    "armory": {
+      "name": "Armory",
+      "desc": "Dust and empty racks. Two weapons remain: a sword and an axe.",
+      "items": ["sword", "axe"],
+      "objects": [
+        {"id": "rack", "name": "weapon rack", "highlight": true, "check": "Most of the pegs are empty. Two weapons still hang here."},
+        {"id": "shield", "name": "shield", "highlight": true, "check": "A shield with a sunburst sigil, too heavy to carry."}
+      ],
+      "exits": [{"to": "hall", "label": "hall"}]
+    },
+    "cellar": {
+      "name": "Cellar",
+      "desc": "Cold and close. A single blade rests on a stone shelf, wreathed in a thin blue flame.",
+      "items": ["flaming_sword"],
+      "objects": [
+        {"id": "shelf", "name": "stone shelf", "highlight": true, "check": "The shelf is scorched where the blade rests."}
+      ],
+      "exits": [{"to": "hall", "label": "stairs"}]
+    },
+    "courtyard": {
+      "name": "Courtyard",
+      "desc": "Weeds push through cracked flagstones. A broken fountain stands at the centre. An iron gate waits to the north.",
+      "items": [],
+      "objects": [
+        {"id": "fountain", "name": "broken fountain", "highlight": true, "check": "The basin is dry. Something glints at the bottom, but you cannot reach it."},
+        {"id": "gate_door", "name": "iron gate", "highlight": true, "check": "The gate is shut. Heat presses through the bars.", "use": {"type": "door", "goto": "gate", "blocked_by_enemy": "ice_giant"}},
+        {"id": "secret_passage", "name": "passage behind the fountain", "highlight": true, "hidden_unless_flag": "spared_goblin", "check": "A narrow gap in the stones, just wide enough to squeeze through.", "use": {"type": "door", "goto": "road"}}
+      ],
+      "exits": [{"to": "hall", "label": "hall"}],
+      "npcs": ["hermit"],
+      "enemies": ["ice_giant"]
+    },
+    "gate": {
+      "name": "Gate",
+      "desc": "A ring of black stone. The air shimmers with heat. A fire demon stands between you and the way out.",
+      "items": [],
+      "objects": [],
+      "exits": [{"to": "courtyard", "label": "courtyard"}],
+      "enemies": ["fire_demon"]
+    },
+    "road": {
+      "name": "The Long Road",
+      "desc": "The passage opens onto a hillside road. Behind you, the manor is already smaller than it should be.",
+      "items": [],
+      "objects": [],
+      "exits": [],
+      "finish": true
+    }
+  }
+}

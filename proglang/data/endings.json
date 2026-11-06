@@ -1,0 +1,25 @@
+{
+  "endings": [
+    {
+      "id": "mercy",
+      "name": "The Quiet Mercy",
+      "priority": 1,
+      "requires_flags": ["banished_demon"],
+      "text": "You close your hand around the moon charm and speak the word the hermit taught you. The fire demon unravels like smoke, and the gate opens onto a quiet road. You walk away without a single drop of blood on your hands."
+    },
+    {
+      "id": "conqueror",
+      "name": "The Iron Crown",
+      "priority": 2,
+      "requires_flags": ["defeated_fire_demon"],
+      "text": "The flaming sword bites at last. The demon screams and collapses into cinders, and the gate swings wide. You step through wearing the silence of the things you have killed."
+    },
+    {
+      "id": "flight",
+      "name": "The Long Road",
+      "priority": 99,
+      "requires_flags": [],
+      "text": "You squeeze through the gap behind the fountain and do not look back. The manor shrinks behind you until it is only a shape on the hill. Whatever waits at its gate is someone else's problem now."
+    }
+  ]
+}

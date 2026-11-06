@@ -1,0 +1,14 @@
+{
+  "verbs": {
+    "look around": ["look around", "look", "l"],
+    "go to": ["go to", "go", "goto", "walk to"],
+    "talk to": ["talk to", "talk", "speak to", "speak"],
+    "use": ["use"],
+    "check": ["check", "inspect", "examine"],
+    "take": ["take", "grab", "get", "pick up"],
+    "inventory": ["inventory", "inv", "i"],
+    "help": ["help", "commands", "?"]
+  },
+  "prepositions": ["on", "with"],
+  "noise": ["the", "a", "an"]
+}

@@ -1,0 +1,7 @@
+{
+  "weapons": [
+    {"id": "sword", "name": "sword", "type": "sword", "desc": "A plain iron sword, notched from use."},
+    {"id": "axe", "name": "axe", "type": "axe", "desc": "A heavy woodcutter's axe."},
+    {"id": "flaming_sword", "name": "flaming sword", "type": "flaming_sword", "desc": "A blade wreathed in cold fire."}
+  ]
+}

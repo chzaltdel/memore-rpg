@@ -1,0 +1,7 @@
+{
+  "enemies": [
+    {"id": "goblin", "name": "goblin", "weakness": "sword", "desc": "A wiry goblin with a chipped blade."},
+    {"id": "ice_giant", "name": "ice giant", "weakness": "axe", "desc": "A hulking shape of blue ice."},
+    {"id": "fire_demon", "name": "fire demon", "weakness": "flaming_sword", "desc": "A pillar of flame in the shape of a man."}
+  ]
+}
