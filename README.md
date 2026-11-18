@@ -24,6 +24,32 @@ python -m proglang --runs-dir /tmp/runs
 
 `--data <dir>` points at an alternate content directory.
 
+### Java
+
+Requires JDK 17+ (`javac`, `java`, `jar`). From the repository root:
+
+```bash
+# Compile and package Java/memore-rpg.jar
+javac -encoding UTF-8 -d Java/build/classes Java/src/proglang/*.java
+jar --create --file Java/memore-rpg.jar --main-class proglang.Main -C Java/build/classes .
+
+# Run (pass UTF-8 properties on Windows for symbols like ♥ and —)
+java -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -jar Java/memore-rpg.jar
+```
+
+Or using `make` inside `Java/`:
+
+```bash
+cd Java
+make run
+```
+
+All CLI flags (`--no-color`, `--seed`, `--width`, `--validate`, `--runs-dir`, `--data`) work identically:
+
+```bash
+java -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -jar Java/memore-rpg.jar --validate
+```
+
 ## Commands
 
 | Command | Effect |
@@ -150,9 +176,20 @@ targets, e.g. "the").
 
 ## Tests
 
+Python:
+
 ```bash
 .venv/bin/python -m pytest -q
 ```
+
+Java:
+
+```bash
+javac -encoding UTF-8 -cp Java/build/classes -d Java/build/test-classes Java/tests/proglang/TestMain.java
+java -ea -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -cp "Java/build/classes;Java/build/test-classes" proglang.TestMain
+```
+
+Or from `Java/` with `make test`.
 
 The parser, RNG, name rules, summary format, validator, combat, dialogue
 one-shot behaviour, navigation gating, and all three endings are covered.
