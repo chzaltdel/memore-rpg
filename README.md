@@ -42,6 +42,8 @@ Or run the pre-built JAR:
 java "-Dfile.encoding=UTF-8" "-Dstdout.encoding=UTF-8" -jar Java/memore-rpg.jar
 ```
 
+On Windows, the launcher automatically switches interactive consoles to UTF-8 (`chcp 65001`) so symbols like `♥`, `•`, and `—` render properly. If you pipe output or still see garbled glyphs, run `chcp 65001` in your terminal first.
+
 To rebuild `Java/memore-rpg.jar` (requires the JDK `bin` directory on `PATH` for `jar`, or invoke `<JDK>\bin\jar.exe`):
 
 ```powershell

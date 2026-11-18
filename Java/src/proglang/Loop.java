@@ -284,6 +284,23 @@ public final class Loop {
         readLine(in, out, "[Press Enter to return to the menu]");
     }
 
+    private static void configureWindowsConsole() {
+        String os = System.getProperty("os.name", "").toLowerCase(Locale.ROOT);
+        if (!os.contains("win") || System.console() == null) {
+            return;
+        }
+        try {
+            new ProcessBuilder("cmd.exe", "/c", "chcp 65001 >nul")
+                    .inheritIO()
+                    .start()
+                    .waitFor();
+        } catch (IOException | InterruptedException ignored) {
+            if (ignored instanceof InterruptedException) {
+                Thread.currentThread().interrupt();
+            }
+        }
+    }
+
     public static int runMain(String[] argv) {
         PrintWriter out = new PrintWriter(System.out, true, StandardCharsets.UTF_8);
         PrintWriter err = new PrintWriter(System.err, true, StandardCharsets.UTF_8);
@@ -323,6 +340,8 @@ public final class Loop {
             out.flush();
             return 0;
         }
+
+        configureWindowsConsole();
 
         String tier = Ansi.detectTier(args.noColor);
         Render.Renderer renderer = new Render.Renderer(tier, out, args.width);
