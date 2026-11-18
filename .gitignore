@@ -3,3 +3,10 @@ __pycache__/
 *.pyc
 .pytest_cache/
 proglang/runs/
+C++/obj/
+C++/build/
+C++/*.o
+C++/*.obj
+C++/test_runner
+C++/test_runner.exe
+C++/runs/
