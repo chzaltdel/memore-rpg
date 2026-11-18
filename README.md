@@ -24,6 +24,45 @@ python -m proglang --runs-dir /tmp/runs
 
 `--data <dir>` points at an alternate content directory.
 
+### Java
+
+Requires JDK 17+. From the repository root:
+
+```powershell
+# Compile
+javac -encoding UTF-8 -d Java/build/classes Java/src/proglang/*.java
+
+# Run directly from compiled classes (quote -D flags in PowerShell)
+java "-Dfile.encoding=UTF-8" "-Dstdout.encoding=UTF-8" -cp Java/build/classes proglang.Main
+```
+
+Or run the pre-built JAR:
+
+```powershell
+java "-Dfile.encoding=UTF-8" "-Dstdout.encoding=UTF-8" -jar Java/memore-rpg.jar
+```
+
+On Windows, the launcher automatically switches interactive consoles to UTF-8 (`chcp 65001`) so symbols like `♥`, `•`, and `—` render properly. If you pipe output or still see garbled glyphs, run `chcp 65001` in your terminal first.
+
+To rebuild `Java/memore-rpg.jar` (requires the JDK `bin` directory on `PATH` for `jar`, or invoke `<JDK>\bin\jar.exe`):
+
+```powershell
+jar --create --file Java/memore-rpg.jar --main-class proglang.Main -C Java/build/classes .
+```
+
+Or using `make` inside `Java/`:
+
+```bash
+cd Java
+make run
+```
+
+All CLI flags (`--no-color`, `--seed`, `--width`, `--validate`, `--runs-dir`, `--data`) work identically:
+
+```powershell
+java "-Dfile.encoding=UTF-8" "-Dstdout.encoding=UTF-8" -cp Java/build/classes proglang.Main --validate
+```
+
 ## Commands
 
 | Command | Effect |
@@ -150,9 +189,20 @@ targets, e.g. "the").
 
 ## Tests
 
+Python:
+
 ```bash
 .venv/bin/python -m pytest -q
 ```
+
+Java:
+
+```powershell
+javac -encoding UTF-8 -cp Java/build/classes -d Java/build/test-classes Java/tests/proglang/TestMain.java
+java -ea "-Dfile.encoding=UTF-8" "-Dstdout.encoding=UTF-8" -cp "Java/build/classes;Java/build/test-classes" proglang.TestMain
+```
+
+Or from `Java/` with `make test`.
 
 The parser, RNG, name rules, summary format, validator, combat, dialogue
 one-shot behaviour, navigation gating, and all three endings are covered.
