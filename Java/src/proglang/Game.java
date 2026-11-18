@@ -219,8 +219,19 @@ public final class Game {
         return out;
     }
 
+    private String cleanTarget(String text) {
+        List<String> noise = new ArrayList<>();
+        Json.Value noiseVal = world.synonyms.find("noise");
+        if (noiseVal != null) {
+            for (Json.Value w : noiseVal.asArray()) {
+                noise.add(w.asString());
+            }
+        }
+        return Parser.stripNoise(Parser.normalizeText(text), noise);
+    }
+
     private Json.Value matchCandidate(String name, List<Json.Value> candidates) {
-        String query = Parser.normalizeText(name);
+        String query = cleanTarget(name);
         if (query.isEmpty()) {
             return null;
         }
@@ -230,14 +241,14 @@ public final class Game {
             }
         }
         for (Json.Value cand : candidates) {
-            if (Parser.normalizeText(cand.getString("name")).equals(query)) {
+            if (cleanTarget(cand.getString("name")).equals(query)) {
                 return cand;
             }
         }
         List<Json.Value> prefixed = new ArrayList<>();
         for (Json.Value cand : candidates) {
             String cid = cand.getString("id");
-            String cname = Parser.normalizeText(cand.getString("name"));
+            String cname = cleanTarget(cand.getString("name"));
             if (cid.startsWith(query) || cname.startsWith(query)) {
                 prefixed.add(cand);
             }
@@ -417,14 +428,17 @@ public final class Game {
     }
 
     private boolean matchesAny(String target, List<String> options) {
-        String query = Parser.normalizeText(target);
+        String query = cleanTarget(target);
         if (query.isEmpty()) {
             return false;
         }
         List<String> normalized = new ArrayList<>();
         for (String opt : options) {
             if (opt != null && !opt.isEmpty()) {
-                normalized.add(Parser.normalizeText(opt));
+                String cleaned = cleanTarget(opt);
+                if (!cleaned.isEmpty()) {
+                    normalized.add(cleaned);
+                }
             }
         }
         for (String o : normalized) {

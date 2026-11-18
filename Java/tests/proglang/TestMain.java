@@ -482,6 +482,33 @@ public final class TestMain {
             Game g = new Game(world, st, sink, new Rng(1234L));
             checkEquals("Hello Alex, they.", g.fmt("Hello {name}, {they}."), "name and pronoun fmt");
         }
+
+        // 17. noise words in target names and destination room names
+        {
+            GameState st = makeState(world);
+            st.room = "courtyard";
+            st.flags.add("spared_goblin");
+            CaptureSink sink = new CaptureSink();
+            Game g = new Game(world, st, sink, new Rng(1234L));
+            g.handleCommand("use passage behind the fountain");
+            check(st.opened.contains("secret_passage"), "secret_passage opened via noisy name");
+            g.handleCommand("go to passage behind the fountain");
+            checkEquals("road", st.room, "moved to road via noisy passage name");
+            checkEquals("ending", st.outcome, "flight ending outcome");
+            checkEquals("flight", st.endingId, "flight ending id");
+        }
+        {
+            GameState st = makeState(world);
+            st.room = "courtyard";
+            st.flags.add("spared_goblin");
+            CaptureSink sink = new CaptureSink();
+            Game g = new Game(world, st, sink, new Rng(1234L));
+            g.handleCommand("use passage behind the fountain");
+            g.handleCommand("go to the long road");
+            checkEquals("road", st.room, "moved to road via noisy room name");
+            checkEquals("ending", st.outcome, "flight ending outcome");
+            checkEquals("flight", st.endingId, "flight ending id");
+        }
     }
 
     // ---------- test_ansi & render ----------
