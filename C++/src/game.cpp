@@ -196,9 +196,19 @@ std::vector<std::string> Game::present_npcs() const {
     return out;
 }
 
+std::string Game::clean_target(const std::string& text) const {
+    std::vector<std::string> noise;
+    if (const json::Value* noise_val = world.synonyms.find("noise")) {
+        for (const auto& w : noise_val->as_array()) {
+            noise.push_back(w.as_string());
+        }
+    }
+    return strip_noise(normalize_text(text), noise);
+}
+
 std::optional<json::Value> Game::match_candidate(
     const std::string& name, const std::vector<json::Value>& candidates) const {
-    std::string query = normalize_text(name);
+    std::string query = clean_target(name);
     if (query.empty()) {
         return std::nullopt;
     }
@@ -208,14 +218,14 @@ std::optional<json::Value> Game::match_candidate(
         }
     }
     for (const auto& cand : candidates) {
-        if (normalize_text(cand.get_string("name")) == query) {
+        if (clean_target(cand.get_string("name")) == query) {
             return cand;
         }
     }
     std::vector<json::Value> prefixed;
     for (const auto& cand : candidates) {
         std::string cid = cand.get_string("id");
-        std::string cname = normalize_text(cand.get_string("name"));
+        std::string cname = clean_target(cand.get_string("name"));
         if (cid.rfind(query, 0) == 0 || cname.rfind(query, 0) == 0) {
             prefixed.push_back(cand);
         }
@@ -398,14 +408,17 @@ std::vector<std::string> Game::ways_out() const {
 
 bool Game::matches_any(const std::string& target,
                        const std::vector<std::string>& options) const {
-    std::string query = normalize_text(target);
+    std::string query = clean_target(target);
     if (query.empty()) {
         return false;
     }
     std::vector<std::string> normalized;
     for (const auto& opt : options) {
         if (!opt.empty()) {
-            normalized.push_back(normalize_text(opt));
+            std::string cleaned = clean_target(opt);
+            if (!cleaned.empty()) {
+                normalized.push_back(std::move(cleaned));
+            }
         }
     }
     for (const auto& o : normalized) {

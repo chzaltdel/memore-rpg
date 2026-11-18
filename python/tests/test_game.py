@@ -144,3 +144,24 @@ def test_flight_ending(world, state, sink, game):
 def test_name_and_pronoun_templates(game):
     assert game.fmt("Hello {name}, {they}.") == "Hello Alex, they."
 
+
+def test_noise_words_in_target_names(world, state, sink, game):
+    state.room = "courtyard"
+    state.flags.add("spared_goblin")
+    game.handle_command("use passage behind the fountain")
+    assert "secret_passage" in state.opened
+    game.handle_command("go to passage behind the fountain")
+    assert state.room == "road"
+    assert state.outcome == "ending"
+    assert state.ending_id == "flight"
+
+
+def test_noise_words_in_destination_room_name(world, state, sink, game):
+    state.room = "courtyard"
+    state.flags.add("spared_goblin")
+    game.handle_command("use passage behind the fountain")
+    game.handle_command("go to the long road")
+    assert state.room == "road"
+    assert state.outcome == "ending"
+    assert state.ending_id == "flight"
+

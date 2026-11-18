@@ -499,6 +499,35 @@ void test_game(const World& world) {
         Game g(world, st, sink, rng);
         assert(g.fmt("Hello {name}, {they}.") == "Hello Alex, they.");
     }
+
+    // 17. noise words in target names and destination room names
+    {
+        GameState st = make_state(world);
+        st.room = "courtyard";
+        st.flags.insert("spared_goblin");
+        CaptureSink sink;
+        Rng rng(1234);
+        Game g(world, st, sink, rng);
+        g.handle_command("use passage behind the fountain");
+        assert(st.opened.find("secret_passage") != st.opened.end());
+        g.handle_command("go to passage behind the fountain");
+        assert(st.room == "road");
+        assert(st.outcome == "ending");
+        assert(st.ending_id == "flight");
+    }
+    {
+        GameState st = make_state(world);
+        st.room = "courtyard";
+        st.flags.insert("spared_goblin");
+        CaptureSink sink;
+        Rng rng(1234);
+        Game g(world, st, sink, rng);
+        g.handle_command("use passage behind the fountain");
+        g.handle_command("go to the long road");
+        assert(st.room == "road");
+        assert(st.outcome == "ending");
+        assert(st.ending_id == "flight");
+    }
 }
 
 void test_ansi_and_render() {

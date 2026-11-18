@@ -3,7 +3,7 @@
 import re
 
 from .loader import room_name
-from .parser import ParseError, normalize, parse
+from .parser import ParseError, normalize, parse, strip_noise
 
 TOKEN = re.compile(r"\{(\w+)\}")
 
@@ -81,19 +81,23 @@ class Game:
             if not self._is_gone(nid)
         ]
 
+    def _clean(self, text: str) -> str:
+        noise = self.world["synonyms"].get("noise", [])
+        return strip_noise(normalize(text), noise)
+
     def _match(self, name: str, candidates: list[dict]):
-        query = normalize(name)
+        query = self._clean(name)
         if not query:
             return None
         for cand in candidates:
             if cand["id"] == query:
                 return cand
         for cand in candidates:
-            if normalize(cand["name"]) == query:
+            if self._clean(cand["name"]) == query:
                 return cand
         prefixed = [
             cand for cand in candidates
-            if cand["id"].startswith(query) or normalize(cand["name"]).startswith(query)
+            if cand["id"].startswith(query) or self._clean(cand["name"]).startswith(query)
         ]
         if len(prefixed) == 1:
             return prefixed[0]
@@ -211,10 +215,11 @@ class Game:
         return out
 
     def _matches_any(self, target: str, options) -> bool:
-        query = normalize(target)
+        query = self._clean(target)
         if not query:
             return False
-        normalized = [normalize(o) for o in options if o]
+        normalized = [self._clean(o) for o in options if o]
+        normalized = [o for o in normalized if o]
         if query in normalized:
             return True
         prefixed = [o for o in normalized if o.startswith(query)]

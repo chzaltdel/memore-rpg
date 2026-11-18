@@ -1,0 +1,6 @@
+=== PENDING — Run Summary ===
+Player: ced (he/him)
+Outcome: Ending — The Long Road [flight]
+Turns: 14
+Play time: 00:01:51
+Flags: spared_goblin

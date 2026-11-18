@@ -93,6 +93,7 @@ public:
 
 private:
     bool is_gone(const std::string& character_id) const;
+    std::string clean_target(const std::string& text) const;
     std::optional<json::Value> match_candidate(const std::string& name,
                                                const std::vector<json::Value>& candidates) const;
     bool matches_any(const std::string& target, const std::vector<std::string>& options) const;
