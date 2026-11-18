@@ -26,15 +26,26 @@ python -m proglang --runs-dir /tmp/runs
 
 ### Java
 
-Requires JDK 17+ (`javac`, `java`, `jar`). From the repository root:
+Requires JDK 17+. From the repository root:
 
-```bash
-# Compile and package Java/memore-rpg.jar
+```powershell
+# Compile
 javac -encoding UTF-8 -d Java/build/classes Java/src/proglang/*.java
-jar --create --file Java/memore-rpg.jar --main-class proglang.Main -C Java/build/classes .
 
-# Run (pass UTF-8 properties on Windows for symbols like ♥ and —)
-java -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -jar Java/memore-rpg.jar
+# Run directly from compiled classes (quote -D flags in PowerShell)
+java "-Dfile.encoding=UTF-8" "-Dstdout.encoding=UTF-8" -cp Java/build/classes proglang.Main
+```
+
+Or run the pre-built JAR:
+
+```powershell
+java "-Dfile.encoding=UTF-8" "-Dstdout.encoding=UTF-8" -jar Java/memore-rpg.jar
+```
+
+To rebuild `Java/memore-rpg.jar` (requires the JDK `bin` directory on `PATH` for `jar`, or invoke `<JDK>\bin\jar.exe`):
+
+```powershell
+jar --create --file Java/memore-rpg.jar --main-class proglang.Main -C Java/build/classes .
 ```
 
 Or using `make` inside `Java/`:
@@ -46,8 +57,8 @@ make run
 
 All CLI flags (`--no-color`, `--seed`, `--width`, `--validate`, `--runs-dir`, `--data`) work identically:
 
-```bash
-java -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -jar Java/memore-rpg.jar --validate
+```powershell
+java "-Dfile.encoding=UTF-8" "-Dstdout.encoding=UTF-8" -cp Java/build/classes proglang.Main --validate
 ```
 
 ## Commands
@@ -184,9 +195,9 @@ Python:
 
 Java:
 
-```bash
+```powershell
 javac -encoding UTF-8 -cp Java/build/classes -d Java/build/test-classes Java/tests/proglang/TestMain.java
-java -ea -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -cp "Java/build/classes;Java/build/test-classes" proglang.TestMain
+java -ea "-Dfile.encoding=UTF-8" "-Dstdout.encoding=UTF-8" -cp "Java/build/classes;Java/build/test-classes" proglang.TestMain
 ```
 
 Or from `Java/` with `make test`.
