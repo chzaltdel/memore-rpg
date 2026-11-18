@@ -10,3 +10,7 @@ C++/*.obj
 C++/test_runner
 C++/test_runner.exe
 C++/runs/
+Java/build/
+Java/runs/
+Java/*.class
+
