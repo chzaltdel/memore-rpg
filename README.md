@@ -63,6 +63,19 @@ All CLI flags (`--no-color`, `--seed`, `--width`, `--validate`, `--runs-dir`, `-
 java "-Dfile.encoding=UTF-8" "-Dstdout.encoding=UTF-8" -cp Java/build/classes proglang.Main --validate
 ```
 
+### C++
+
+Requires C++17 and CMake 3.16+. From the repository root:
+
+```bash
+cd C++
+cmake -S . -B build
+cmake --build build
+./memore-rpg
+```
+
+On Windows, run `.\memore-rpg.exe` instead. CLI flags work the same as Python and Java. The executable is built in `C++/`, not `build/`.
+
 ## Commands
 
 | Command | Effect |
@@ -206,6 +219,12 @@ Or from `Java/` with `make test`.
 
 The parser, RNG, name rules, summary format, validator, combat, dialogue
 one-shot behaviour, navigation gating, and all three endings are covered.
+
+C++:
+
+```bash
+ctest --test-dir C++/build -C Debug --output-on-failure
+```
 
 ## Porting notes
 
