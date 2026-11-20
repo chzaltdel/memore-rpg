@@ -1,0 +1,7 @@
+=== PENDING — Run Summary ===
+Player: Pedro (she/her)
+Outcome: Death
+Cause: ice giant
+Turns: 40
+Play time: 00:09:01
+Flags: goblin_hostile, spared_goblin
