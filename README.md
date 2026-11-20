@@ -1,4 +1,4 @@
-# PENDING
+# Memore RPG
 
 A terminal text adventure, written as the reference Python implementation for a
 planned Java and C++ port. Gameplay is typed command input, ANSI colour text,
