@@ -103,7 +103,7 @@ void print_help() {
     std::cout << "usage: proglang [-h] [--data DATA] [--no-color] [--seed SEED] "
                  "[--width WIDTH]\n"
                  "                [--runs-dir RUNS_DIR] [--validate]\n\n"
-                 "PENDING - a terminal text adventure\n\n"
+                 "Memore - a terminal text adventure\n\n"
                  "options:\n"
                  "  -h, --help           show this help message and exit\n"
                  "  --data DATA          path to the data directory\n"
@@ -340,7 +340,7 @@ int run_main(int argc, char** argv) {
     std::string tier = detect_tier(args.no_color);
     Renderer renderer(tier, &std::cout, args.width);
 
-    renderer.write(world.meta.get_string("title", "PENDING"), "title");
+    renderer.write(world.meta.get_string("title", "Memore"), "title");
     renderer.write("A terminal text adventure.", "muted");
 
     try {

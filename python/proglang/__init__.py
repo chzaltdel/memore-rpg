@@ -1,4 +1,4 @@
-"""PENDING - a terminal text adventure.
+"""Memore - a terminal text adventure.
 
 Reference implementation. The core/ modules contain no terminal I/O;
 the front/ modules own ANSI, rendering, and input.

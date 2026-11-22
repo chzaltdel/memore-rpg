@@ -260,7 +260,7 @@ void test_summary(const World& world) {
             ss << ifs.rdbuf();
             content = ss.str();
         }
-        assert(content.rfind("=== PENDING", 0) == 0);
+        assert(content.rfind("=== Memore", 0) == 0);
         assert(content.find('\r') == std::string::npos);
         fs::remove_all(tmp);
     }

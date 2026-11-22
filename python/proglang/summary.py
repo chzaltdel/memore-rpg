@@ -24,7 +24,7 @@ def visible_flags(state) -> list[str]:
 
 
 def build_summary(world: dict, state) -> str:
-    title = world["meta"].get("title", "PENDING")
+    title = world["meta"].get("title", "Memore")
     pron = pronoun_set(world, state.pronoun_id)
     lines = [f"=== {title} \u2014 Run Summary ==="]
     lines.append(f"Player: {state.player_name} ({pron['display']})")

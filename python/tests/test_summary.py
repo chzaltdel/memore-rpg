@@ -50,4 +50,4 @@ def test_write_summary(tmp_path):
     state.ending_id = "flight"
     path = write_summary(world, state, runs_dir=tmp_path)
     assert path.exists()
-    assert path.read_text(encoding="utf-8").startswith("=== PENDING")
+    assert path.read_text(encoding="utf-8").startswith("=== Memore")

@@ -61,7 +61,7 @@ std::vector<std::string> visible_flags(const GameState& state) {
 }
 
 std::string build_summary(const World& world, const GameState& state) {
-    std::string title = world.meta.get_string("title", "PENDING");
+    std::string title = world.meta.get_string("title", "Memore");
     const json::Value& pron = pronoun_set(world, state.pronoun_id);
 
     std::vector<std::string> lines;

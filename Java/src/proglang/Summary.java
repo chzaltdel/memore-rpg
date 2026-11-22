@@ -57,7 +57,7 @@ public final class Summary {
     }
 
     public static String buildSummary(Loader.World world, GameState state) {
-        String title = world.meta.getString("title", "PENDING");
+        String title = world.meta.getString("title", "Memore");
         Json.Value pron = pronounSet(world, state.pronounId);
 
         List<String> lines = new ArrayList<>();

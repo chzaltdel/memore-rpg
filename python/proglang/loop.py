@@ -24,7 +24,7 @@ def _reconfigure_utf8() -> None:
 
 
 def build_arg_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="proglang", description="PENDING - a terminal text adventure")
+    parser = argparse.ArgumentParser(prog="proglang", description="Memore - a terminal text adventure")
     parser.add_argument("--data", default=None, help="path to the data directory")
     parser.add_argument("--no-color", action="store_true", help="disable ANSI colour")
     parser.add_argument("--seed", type=int, default=None, help="fixed RNG seed (for testing)")
@@ -134,7 +134,7 @@ def main(argv=None) -> int:
     tier = detect_tier(args.no_color)
     renderer = Renderer(tier=tier, width=args.width)
 
-    renderer.write(world["meta"].get("title", "PENDING"), "title")
+    renderer.write(world["meta"].get("title", "Memore"), "title")
     renderer.write("A terminal text adventure.", "muted")
 
     try:

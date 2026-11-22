@@ -1,7 +1,7 @@
 [project]
-name = "pending"
+name = "memore"
 version = "0.1.0"
-description = "PENDING - a terminal text adventure"
+description = "Memore - a terminal text adventure"
 requires-python = ">=3.11"
 
 [tool.pytest.ini_options]

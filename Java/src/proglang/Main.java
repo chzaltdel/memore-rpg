@@ -1,7 +1,7 @@
 package proglang;
 
 /**
- * Entry point for the Java port of PENDING.
+ * Entry point for the Java port of Memore.
  */
 public final class Main {
     private Main() {}

@@ -265,7 +265,7 @@ public final class TestMain {
                 Path path = Summary.writeSummary(world, state, tmp);
                 check(Files.exists(path), "summary file must exist");
                 String content = Files.readString(path, StandardCharsets.UTF_8);
-                check(content.startsWith("=== PENDING"), "summary file header");
+                check(content.startsWith("=== Memore"), "summary file header");
                 check(!content.contains("\r"), "summary file must use LF line endings");
             } finally {
                 deleteRecursively(tmp);

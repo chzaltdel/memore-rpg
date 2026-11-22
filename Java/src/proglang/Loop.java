@@ -67,7 +67,7 @@ public final class Loop {
         out.print(
                 "usage: proglang [-h] [--data DATA] [--no-color] [--seed SEED] [--width WIDTH]\n"
                         + "                [--runs-dir RUNS_DIR] [--validate]\n\n"
-                        + "PENDING - a terminal text adventure\n\n"
+                        + "Memore - a terminal text adventure\n\n"
                         + "options:\n"
                         + "  -h, --help           show this help message and exit\n"
                         + "  --data DATA          path to the data directory\n"
@@ -346,7 +346,7 @@ public final class Loop {
         String tier = Ansi.detectTier(args.noColor);
         Render.Renderer renderer = new Render.Renderer(tier, out, args.width);
 
-        renderer.write(world.meta.getString("title", "PENDING"), "title");
+        renderer.write(world.meta.getString("title", "Memore"), "title");
         renderer.write("A terminal text adventure.", "muted");
 
         try {
